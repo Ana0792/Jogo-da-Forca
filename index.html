@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Forca</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div id="configuracao">
+
+            <h1>🎮 Jogo da Forca</h1>
+
+            <label>Nome do Jogador (Opcional)</label>
+            <input
+                type="text"
+                id="nomeJogador"
+                placeholder="Digite seu nome">
+
+            <label>Palavra Secreta</label>
+            <input
+                type="password"
+                id="palavraSecreta"
+                autocomplete="off"
+                placeholder="Digite a palavra">
+
+            <label>Quantidade Máxima de Erros</label>
+            <input
+                type="number"
+                id="maxErrosInput"
+                value="8"
+                min="1"
+                max="25">
+
+            <button id="btnIniciar">
+                🚀 Iniciar Partida
+            </button>
+
+        </div>
+
+        <div id="jogo" style="display:none;">
+
+            <div class="status-jogo">
+
+                <span>
+                    🏆 Pontos:
+                    <strong id="pontos">100</strong>
+                </span>
+
+                <span>
+                    ❌ Erros:
+                    <strong id="contadorErros">0</strong>
+                </span>
+
+                <span>
+                    ⏳ Restantes:
+                    <strong id="restantes">0</strong>
+                </span>
+
+            </div>
+
+            <h3 class="titulo-erros">
+                ❌ Letras Erradas
+            </h3>
+
+            <div id="historico"></div>
+
+            <h2 id="palavra"></h2>
+
+            <input
+                type="text"
+                id="letra"
+                maxlength="1"
+                placeholder="Digite">
+
+            <button id="btnEnviar">
+                🎯 Enviar Letra
+            </button>
+
+            <button id="btnReiniciar">
+                🔄 Nova Partida
+            </button>
+
+            <h2 class="titulo-historico">
+                📜 Histórico de Partidas
+            </h2>
+
+            <div id="historicoPartidas"></div>
+
+        </div>
+
+    </div>
+
+    <div id="modalResultado" class="modal">
+
+        <div class="modal-content">
+
+            <div id="resultadoIcone"></div>
+
+            <h2 id="resultadoTitulo"></h2>
+
+            <p id="resultadoTexto"></p>
+
+            <button onclick="fecharModal()">
+                Fechar
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
